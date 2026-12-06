@@ -1,83 +1,45 @@
-/*
-================================================================================
-Project: Data Warehouse
-Purpose: Create and initialize a fresh DataWarehouse database.
-         Create the Bronze, Silver, and Gold schemas for the data warehouse
-         architecture.
-Database Platform: Microsoft SQL Server
-================================================================================
-*/
+-- =============================================
+-- Data Warehouse Initialization Script
+-- Purpose: Create database and schemas
+-- =============================================
 
--- ============================================================================
--- STEP 1: Switch to the master database
--- ============================================================================
--- The master database stores system-level information about the SQL Server
--- instance. We use it because we cannot drop a database while our current
--- session is connected to that database.
-
+-- Switch to master database
 USE master;
 GO
 
-
--- ============================================================================
--- STEP 2: Check whether the DataWarehouse database already exists
--- ============================================================================
--- sys.databases contains information about all databases on the SQL Server
--- instance.
--- IF EXISTS checks whether DataWarehouse is already present.
--- If it exists, the database will be deleted before a fresh one is created.
-
+-- Drop database if it already exists
 IF EXISTS (
     SELECT 1
     FROM sys.databases
     WHERE name = 'DataWarehouse'
 )
 BEGIN
-    -- Restrict database access to a single connection.
-    -- ROLLBACK IMMEDIATE terminates existing connections and rolls back
-    -- their active transactions.
-
+    -- Close existing connections and delete database
     ALTER DATABASE DataWarehouse
     SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-
-    -- Delete the existing DataWarehouse database and all its contents.
 
     DROP DATABASE DataWarehouse;
 END;
 GO
 
-
--- ============================================================================
--- STEP 3: Create a fresh DataWarehouse database
--- ============================================================================
-
+-- Create a fresh database
 CREATE DATABASE DataWarehouse;
 GO
 
-
--- ============================================================================
--- STEP 4: Switch to the newly created database
--- ============================================================================
--- All subsequent database objects will be created inside DataWarehouse.
-
+-- Switch to DataWarehouse
 USE DataWarehouse;
 GO
 
+-- Create Medallion Architecture schemas
 
--- ============================================================================
--- STEP 5: Create the Bronze, Silver, and Gold schemas
--- ============================================================================
--- These schemas represent the three layers of the Medallion Architecture.
---
--- BRONZE: Stores raw data ingested from source systems.
--- SILVER: Stores cleaned, validated, and transformed data.
--- GOLD:   Stores business-ready data prepared for reporting and analytics.
-
+-- Bronze: Raw data
 CREATE SCHEMA bronze;
 GO
 
+-- Silver: Cleaned and transformed data
 CREATE SCHEMA silver;
 GO
 
+-- Gold: Business-ready data for reporting
 CREATE SCHEMA gold;
 GO
