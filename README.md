@@ -1,3 +1,7 @@
 # sql-data-warehouse-project
 Build a modern data warehouse with sql server and ETL processes, data modelling and analytics.
-I am ready to share my experiences.
+I am ready to share my experiences.This project comprises three layers, 
+BRONZE
+SILVER and
+GOLD.
+
